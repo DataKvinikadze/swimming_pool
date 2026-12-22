@@ -1,0 +1,252 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", "Noto Sans Georgian", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Georgian", system-ui, -apple-system, sans-serif;
+  --color-navy-950: #061120;
+  --color-navy-900: #0B192C;
+  --color-navy-800: #12263F;
+  --color-ice-100: #EEF3F7;
+  --color-ice-200: #D8E4EE;
+  --color-turquoise-500: #13A3B0;
+  --color-turquoise-600: #0D828E;
+  --color-turquoise-700: #0A6872;
+  --color-canvas: #F7F8FA;
+  --color-ink: #111D2E;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    max-width: 100%;
+    background-color: #F7F8FA;
+    color: #111D2E;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    overflow-wrap: break-word;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ============================================
+   Restrained Architectural Motion
+   ============================================ */
+
+@keyframes heroZoom {
+  0% {
+    transform: scale(1.0);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1.0);
+  }
+}
+
+@keyframes causticDriftA {
+  0% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+    opacity: 0.14;
+  }
+  50% {
+    transform: translate3d(4%, 3%, 0) scale(1.06);
+    opacity: 0.2;
+  }
+  100% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+    opacity: 0.14;
+  }
+}
+
+@keyframes causticDriftB {
+  0% {
+    transform: translate3d(3%, 2%, 0) scale(1.04);
+    opacity: 0.1;
+  }
+  50% {
+    transform: translate3d(-3%, -3%, 0) scale(0.98);
+    opacity: 0.16;
+  }
+  100% {
+    transform: translate3d(3%, 2%, 0) scale(1.04);
+    opacity: 0.1;
+  }
+}
+
+@keyframes curtainRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 100%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes facilitySwap {
+  from {
+    opacity: 0.35;
+    transform: scale(1.025);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes progressFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes priceFlip {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes scrollCuePulse {
+  0% {
+    transform: translate3d(0, -100%, 0);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(0, 100%, 0);
+    opacity: 0;
+  }
+}
+
+.animate-hero-zoom {
+  animation: heroZoom 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-caustic-a {
+  animation: causticDriftA 22s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-caustic-b {
+  animation: causticDriftB 26s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-curtain-rise {
+  animation: curtainRise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-slide-up {
+  animation: fadeSlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-page-enter {
+  animation: pageEnter 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-facility-swap {
+  animation: facilitySwap 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-progress-fill {
+  transform-origin: left center;
+  animation: progressFill 6s linear both;
+}
+
+.animate-price-flip {
+  animation: priceFlip 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-scroll-cue {
+  animation: scrollCuePulse 2.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* Kept subtle and quiet instead of flashy sweeping light bar */
+.btn-sheen {
+  position: relative;
+}
+
+/* Subtle interactive link underline sweep */
+.link-sweep {
+  position: relative;
+}
+
+.link-sweep::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.link-sweep:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Quiet surface wrapper */
+.spotlight-card {
+  position: relative;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+}

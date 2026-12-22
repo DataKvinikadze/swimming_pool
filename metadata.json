@@ -1,0 +1,6 @@
+{
+  "name": "Mziuri Wellness Club",
+  "description": "Premium sports, aquatics, fitness, thermal sauna, and spa wellness club in Tbilisi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
